@@ -1,0 +1,24 @@
+[project]
+name = "looped-mazes"
+version = "0.1.0"
+description = "Looped transformers on mazes: train small, solve big by thinking longer."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "torch>=2.4",
+    "lightning>=2.3",
+    "hydra-core>=1.3",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+]
+
+# torch comes from the CUDA 12.6 index (the machine this was developed on has a driver for CUDA 12.x;
+# PyPI's default wheels target a newer CUDA). Change the index if your driver differs.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
